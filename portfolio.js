@@ -24,6 +24,19 @@ function formatDate(dateValue) {
   }).format(date);
 }
 
+function getAlbumPhotoCount(album) {
+  if (Array.isArray(album.sections)) {
+    return album.sections.reduce((total, section) => {
+      return total + (Array.isArray(section.photos) ? section.photos.length : 0);
+    }, 0);
+  }
+  return Array.isArray(album.photos) ? album.photos.length : 0;
+}
+
+function getAlbumSectionCount(album) {
+  return Array.isArray(album.sections) ? album.sections.length : 0;
+}
+
 function runReveal() {
   const revealNodes = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
@@ -86,10 +99,12 @@ function renderAlbumListPage() {
 
       const meta = document.createElement("p");
       meta.className = "album-meta";
-      const photoCount = Array.isArray(album.photos) ? album.photos.length : 0;
+      const photoCount = getAlbumPhotoCount(album);
+      const sectionCount = getAlbumSectionCount(album);
       const parts = [
         album.location || "",
-        formatDate(album.date),
+        album.dateRange || formatDate(album.date),
+        sectionCount ? `${sectionCount} 天` : "",
         `${photoCount} 张`,
       ].filter(Boolean);
       meta.textContent = parts.join(" · ");
@@ -119,7 +134,8 @@ function renderAlbumDetailPage() {
     return;
   }
 
-  const photoCount = Array.isArray(album.photos) ? album.photos.length : 0;
+  const photoCount = getAlbumPhotoCount(album);
+  const sectionCount = getAlbumSectionCount(album);
   hero.textContent = "";
 
   const coverWrap = document.createElement("div");
@@ -141,7 +157,12 @@ function renderAlbumDetailPage() {
 
   const meta = document.createElement("p");
   meta.className = "album-meta";
-  meta.textContent = [album.location || "", formatDate(album.date), `${photoCount} 张`]
+  meta.textContent = [
+    album.location || "",
+    album.dateRange || formatDate(album.date),
+    sectionCount ? `${sectionCount} 天` : "",
+    `${photoCount} 张`,
+  ]
     .filter(Boolean)
     .join(" · ");
 
@@ -150,7 +171,24 @@ function renderAlbumDetailPage() {
   text.textContent = album.text || "这组作品的文字说明。";
 
   heroBody.append(kicker, title, meta, text);
+
+  if (Array.isArray(album.route) && album.route.length) {
+    const route = document.createElement("div");
+    route.className = "route-strip";
+    album.route.forEach((stop) => {
+      const item = document.createElement("span");
+      item.textContent = stop;
+      route.appendChild(item);
+    });
+    heroBody.appendChild(route);
+  }
+
   hero.append(coverWrap, heroBody);
+
+  if (Array.isArray(album.sections) && album.sections.length) {
+    renderAlbumSections(album, viewer);
+    return;
+  }
 
   if (!photoCount) {
     viewer.innerHTML = '<p class="empty-state">这个相册里还没有照片。</p>';
@@ -255,6 +293,101 @@ function renderAlbumDetailPage() {
   });
 
   scrollToSlide(0, false);
+}
+
+function renderAlbumSections(album, viewer) {
+  viewer.textContent = "";
+
+  const head = document.createElement("div");
+  head.className = "viewer-head";
+
+  const heading = document.createElement("h2");
+  heading.textContent = "Daily Sections";
+
+  const counter = document.createElement("p");
+  counter.className = "viewer-counter";
+  counter.textContent = `${album.sections.length} days`;
+
+  head.append(heading, counter);
+  viewer.appendChild(head);
+
+  const list = document.createElement("div");
+  list.className = "day-section-list";
+
+  album.sections.forEach((section) => {
+    const article = document.createElement("article");
+    article.className = "trip-day-section";
+
+    const sectionHead = document.createElement("div");
+    sectionHead.className = "trip-day-head";
+
+    const dayLabel = document.createElement("div");
+    dayLabel.className = "trip-day-label";
+    dayLabel.textContent = section.day || "";
+
+    const titleBlock = document.createElement("div");
+    const title = document.createElement("h3");
+    title.textContent = section.title || "Untitled Day";
+
+    const meta = document.createElement("p");
+    meta.className = "album-meta";
+    meta.textContent = [formatDate(section.date), section.location || ""]
+      .filter(Boolean)
+      .join(" · ");
+
+    titleBlock.append(title, meta);
+    sectionHead.append(dayLabel, titleBlock);
+
+    const summary = document.createElement("p");
+    summary.className = "trip-day-summary";
+    summary.textContent = section.summary || "";
+
+    article.append(sectionHead, summary);
+
+    if (Array.isArray(section.places) && section.places.length) {
+      const places = document.createElement("div");
+      places.className = "place-pills";
+      section.places.forEach((place) => {
+        const pill = document.createElement("span");
+        pill.textContent = place;
+        places.appendChild(pill);
+      });
+      article.appendChild(places);
+    }
+
+    const photos = Array.isArray(section.photos) ? section.photos : [];
+    if (photos.length) {
+      const gallery = document.createElement("div");
+      gallery.className = "day-photo-grid";
+
+      photos.forEach((photo) => {
+        const figure = document.createElement("figure");
+        figure.className = "day-photo-card";
+
+        const image = document.createElement("img");
+        image.src = photo.src || "";
+        image.alt = photo.alt || section.title || "trip photo";
+        image.loading = "lazy";
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = photo.caption || "";
+
+        figure.append(image, caption);
+        gallery.appendChild(figure);
+      });
+
+      article.appendChild(gallery);
+    } else {
+      const empty = document.createElement("p");
+      empty.className = "day-photo-empty";
+      empty.textContent = "这一天还没放照片。";
+      article.appendChild(empty);
+    }
+
+    list.appendChild(article);
+  });
+
+  viewer.appendChild(list);
 }
 
 renderAlbumListPage();

@@ -495,7 +495,7 @@ main {
 }
 
 .album-card {
-  grid-column: span 4;
+  grid-column: span 12;
   display: block;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -531,7 +531,7 @@ main {
 .album-cover {
   display: block;
   width: 100%;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 16 / 7;
   object-fit: cover;
 }
 
@@ -553,6 +553,27 @@ main {
 .album-text {
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+.route-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.route-strip span,
+.place-pills span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(209, 79, 45, 0.25);
+  background: rgba(209, 79, 45, 0.08);
+  color: var(--accent-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .album-shell {
@@ -681,6 +702,93 @@ main {
   border: 1px solid rgba(31, 36, 48, 0.12);
 }
 
+.day-section-list {
+  display: grid;
+  gap: 16px;
+}
+
+.trip-day-section {
+  padding: clamp(16px, 3vw, 22px);
+  border-radius: 16px;
+  border: 1px solid rgba(31, 36, 48, 0.12);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.trip-day-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.trip-day-label {
+  min-width: 58px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.trip-day-head h3 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  margin-bottom: 4px;
+}
+
+.trip-day-summary {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.place-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.day-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.day-photo-card {
+  grid-column: span 6;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 36, 48, 0.12);
+  background: rgba(255, 255, 255, 0.78);
+}
+
+.day-photo-card:first-child:nth-last-child(1) {
+  grid-column: span 12;
+}
+
+.day-photo-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.day-photo-card figcaption,
+.day-photo-empty {
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.day-photo-empty {
+  border-radius: 10px;
+  border: 1px dashed rgba(31, 36, 48, 0.24);
+  background: rgba(255, 255, 255, 0.54);
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(14px);
@@ -704,7 +812,7 @@ main {
   }
 
   .album-card {
-    grid-column: span 6;
+    grid-column: span 12;
   }
 
   .album-hero {
@@ -738,6 +846,10 @@ main {
     grid-column: span 12;
   }
 
+  .album-cover {
+    aspect-ratio: 4 / 3;
+  }
+
   .slider-shell {
     grid-template-columns: 1fr;
   }
@@ -751,5 +863,17 @@ main {
 
   .slide-image {
     min-height: 240px;
+  }
+
+  .trip-day-head {
+    grid-template-columns: 1fr;
+  }
+
+  .trip-day-label {
+    width: fit-content;
+  }
+
+  .day-photo-card {
+    grid-column: span 12;
   }
 }
