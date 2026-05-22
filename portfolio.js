@@ -182,21 +182,6 @@ function renderAlbumDetailPage() {
 
   heroBody.append(kicker, title, meta, text);
 
-  if (Array.isArray(album.route) && album.route.length) {
-    const route = document.createElement("div");
-    route.className = "route-strip";
-    album.route.forEach((stop, index) => {
-      const section = Array.isArray(album.sections) ? album.sections[index] : null;
-      const item = document.createElement(section ? "a" : "span");
-      item.textContent = stop;
-      if (section) {
-        item.href = `#${makeSectionId(section, index)}`;
-      }
-      route.appendChild(item);
-    });
-    heroBody.appendChild(route);
-  }
-
   hero.append(coverWrap, heroBody);
 
   if (Array.isArray(album.sections) && album.sections.length) {
@@ -316,11 +301,11 @@ function renderAlbumSections(album, viewer) {
   head.className = "viewer-head";
 
   const heading = document.createElement("h2");
-  heading.textContent = "Location Sections";
+  heading.textContent = "地点目录";
 
   const counter = document.createElement("p");
   counter.className = "viewer-counter";
-  counter.textContent = `${album.sections.length} sections`;
+  counter.textContent = `${album.sections.length} 组 · 点击地点查看照片`;
 
   head.append(heading, counter);
   viewer.appendChild(head);
@@ -329,12 +314,32 @@ function renderAlbumSections(album, viewer) {
   list.className = "day-section-list";
 
   album.sections.forEach((section, index) => {
+    const photos = Array.isArray(section.photos) ? section.photos : [];
+    const panelId = `${makeSectionId(section, index)}-photos`;
+
     const article = document.createElement("article");
-    article.className = "trip-day-section";
+    article.className = "trip-day-section location-section";
     article.id = makeSectionId(section, index);
 
+    const toggle = document.createElement("button");
+    toggle.className = "location-section-toggle";
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", panelId);
+
+    const cover = document.createElement("div");
+    cover.className = "location-section-cover";
+
+    if (photos[0]) {
+      const coverImage = document.createElement("img");
+      coverImage.src = photos[0].src || "";
+      coverImage.alt = photos[0].alt || section.title || "section cover";
+      coverImage.loading = "lazy";
+      cover.appendChild(coverImage);
+    }
+
     const sectionHead = document.createElement("div");
-    sectionHead.className = "trip-day-head";
+    sectionHead.className = "trip-day-head location-section-head";
 
     const dayLabel = document.createElement("div");
     dayLabel.className = "trip-day-label";
@@ -346,7 +351,11 @@ function renderAlbumSections(album, viewer) {
 
     const meta = document.createElement("p");
     meta.className = "album-meta";
-    meta.textContent = [section.date ? formatDate(section.date) : "", section.location || ""]
+    meta.textContent = [
+      section.date ? formatDate(section.date) : "",
+      section.location || "",
+      photos.length ? `${photos.length} 张` : "",
+    ]
       .filter(Boolean)
       .join(" · ");
 
@@ -357,7 +366,9 @@ function renderAlbumSections(album, viewer) {
     summary.className = "trip-day-summary";
     summary.textContent = section.summary || "";
 
-    article.append(sectionHead, summary);
+    const info = document.createElement("div");
+    info.className = "location-section-info";
+    info.append(sectionHead, summary);
 
     if (Array.isArray(section.places) && section.places.length) {
       const places = document.createElement("div");
@@ -367,14 +378,34 @@ function renderAlbumSections(album, viewer) {
         pill.textContent = place;
         places.appendChild(pill);
       });
-      article.appendChild(places);
+      info.appendChild(places);
     }
 
-    const photos = Array.isArray(section.photos) ? section.photos : [];
-    if (photos.length) {
+    const action = document.createElement("span");
+    action.className = "location-section-action";
+    action.textContent = "查看照片";
+
+    toggle.append(cover, info, action);
+
+    const panel = document.createElement("div");
+    panel.className = "location-photo-panel";
+    panel.id = panelId;
+    panel.hidden = true;
+
+    function populatePanel() {
+      if (panel.dataset.loaded === "true") return;
+      panel.dataset.loaded = "true";
+
+      if (!photos.length) {
+        const empty = document.createElement("p");
+        empty.className = "day-photo-empty";
+        empty.textContent = "这一组还没放照片。";
+        panel.appendChild(empty);
+        return;
+      }
+
       const gallery = document.createElement("div");
       gallery.className = "day-photo-grid";
-
       photos.forEach((photo) => {
         const figure = document.createElement("figure");
         figure.className = "day-photo-card";
@@ -391,14 +422,38 @@ function renderAlbumSections(album, viewer) {
         gallery.appendChild(figure);
       });
 
-      article.appendChild(gallery);
-    } else {
-      const empty = document.createElement("p");
-      empty.className = "day-photo-empty";
-      empty.textContent = "这一组还没放照片。";
-      article.appendChild(empty);
+      panel.appendChild(gallery);
     }
 
+    toggle.addEventListener("click", () => {
+      const willOpen = !article.classList.contains("open");
+      const allSections = list.querySelectorAll(".location-section");
+
+      allSections.forEach((node) => {
+        const nodeToggle = node.querySelector(".location-section-toggle");
+        const nodePanel = node.querySelector(".location-photo-panel");
+        const nodeAction = node.querySelector(".location-section-action");
+        node.classList.remove("open");
+        nodeToggle?.setAttribute("aria-expanded", "false");
+        if (nodeAction) nodeAction.textContent = "查看照片";
+        if (nodePanel) {
+          nodePanel.hidden = true;
+          nodePanel.textContent = "";
+          delete nodePanel.dataset.loaded;
+        }
+      });
+
+      if (!willOpen) return;
+
+      populatePanel();
+      article.classList.add("open");
+      toggle.setAttribute("aria-expanded", "true");
+      action.textContent = "收起照片";
+      panel.hidden = false;
+      article.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    article.append(toggle, panel);
     list.appendChild(article);
   });
 

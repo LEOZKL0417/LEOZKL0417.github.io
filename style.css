@@ -729,6 +729,88 @@ main {
   background: rgba(255, 255, 255, 0.72);
 }
 
+.location-section {
+  padding: 0;
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.location-section:hover {
+  border-color: rgba(209, 79, 45, 0.34);
+  box-shadow: 0 16px 30px rgba(17, 26, 38, 0.1);
+}
+
+.location-section.open {
+  border-color: rgba(209, 79, 45, 0.42);
+  box-shadow: 0 20px 38px rgba(17, 26, 38, 0.13);
+}
+
+.location-section-toggle {
+  width: 100%;
+  border: 0;
+  padding: clamp(12px, 2.4vw, 18px);
+  display: grid;
+  grid-template-columns: minmax(180px, 28%) minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.location-section-cover {
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(31, 36, 48, 0.08);
+}
+
+.location-section-cover img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.location-section-info {
+  min-width: 0;
+}
+
+.location-section-head {
+  margin-bottom: 8px;
+}
+
+.location-section-action {
+  justify-self: end;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(209, 79, 45, 0.28);
+  color: var(--accent-deep);
+  background: rgba(209, 79, 45, 0.08);
+  font-size: 0.82rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.location-section.open .location-section-action {
+  color: #fff;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
+}
+
+.location-photo-panel {
+  display: none;
+  padding: 0 clamp(12px, 2.4vw, 18px) clamp(12px, 2.4vw, 18px);
+}
+
+.location-section.open .location-photo-panel {
+  display: block;
+}
+
 .trip-day-head {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -882,6 +964,14 @@ main {
 
   .trip-day-head {
     grid-template-columns: 1fr;
+  }
+
+  .location-section-toggle {
+    grid-template-columns: 1fr;
+  }
+
+  .location-section-action {
+    justify-self: start;
   }
 
   .trip-day-label {
