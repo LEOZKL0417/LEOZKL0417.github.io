@@ -562,6 +562,7 @@ main {
   margin-top: 8px;
 }
 
+.route-strip a,
 .route-strip span,
 .place-pills span {
   display: inline-flex;
@@ -574,6 +575,19 @@ main {
   color: var(--accent-deep);
   font-size: 0.78rem;
   font-weight: 700;
+}
+
+.route-strip a {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.route-strip a:hover {
+  transform: translateY(-1px);
+  border-color: rgba(209, 79, 45, 0.45);
+  background: rgba(209, 79, 45, 0.14);
 }
 
 .album-shell {
@@ -708,6 +722,7 @@ main {
 }
 
 .trip-day-section {
+  scroll-margin-top: 90px;
   padding: clamp(16px, 3vw, 22px);
   border-radius: 16px;
   border: 1px solid rgba(31, 36, 48, 0.12);

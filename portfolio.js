@@ -37,6 +37,16 @@ function getAlbumSectionCount(album) {
   return Array.isArray(album.sections) ? album.sections.length : 0;
 }
 
+function makeSectionId(section, index) {
+  const raw = section?.title || section?.label || `section-${index + 1}`;
+  const slug = raw
+    .toString()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `section-${slug || index + 1}`;
+}
+
 function runReveal() {
   const revealNodes = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
@@ -175,9 +185,13 @@ function renderAlbumDetailPage() {
   if (Array.isArray(album.route) && album.route.length) {
     const route = document.createElement("div");
     route.className = "route-strip";
-    album.route.forEach((stop) => {
-      const item = document.createElement("span");
+    album.route.forEach((stop, index) => {
+      const section = Array.isArray(album.sections) ? album.sections[index] : null;
+      const item = document.createElement(section ? "a" : "span");
       item.textContent = stop;
+      if (section) {
+        item.href = `#${makeSectionId(section, index)}`;
+      }
       route.appendChild(item);
     });
     heroBody.appendChild(route);
@@ -314,9 +328,10 @@ function renderAlbumSections(album, viewer) {
   const list = document.createElement("div");
   list.className = "day-section-list";
 
-  album.sections.forEach((section) => {
+  album.sections.forEach((section, index) => {
     const article = document.createElement("article");
     article.className = "trip-day-section";
+    article.id = makeSectionId(section, index);
 
     const sectionHead = document.createElement("div");
     sectionHead.className = "trip-day-head";
