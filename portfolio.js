@@ -104,7 +104,7 @@ function renderAlbumListPage() {
       const parts = [
         album.location || "",
         album.dateRange || formatDate(album.date),
-        sectionCount ? `${sectionCount} 天` : "",
+        sectionCount ? `${sectionCount} 组` : "",
         `${photoCount} 张`,
       ].filter(Boolean);
       meta.textContent = parts.join(" · ");
@@ -160,7 +160,7 @@ function renderAlbumDetailPage() {
   meta.textContent = [
     album.location || "",
     album.dateRange || formatDate(album.date),
-    sectionCount ? `${sectionCount} 天` : "",
+    sectionCount ? `${sectionCount} 组` : "",
     `${photoCount} 张`,
   ]
     .filter(Boolean)
@@ -302,11 +302,11 @@ function renderAlbumSections(album, viewer) {
   head.className = "viewer-head";
 
   const heading = document.createElement("h2");
-  heading.textContent = "Daily Sections";
+  heading.textContent = "Location Sections";
 
   const counter = document.createElement("p");
   counter.className = "viewer-counter";
-  counter.textContent = `${album.sections.length} days`;
+  counter.textContent = `${album.sections.length} sections`;
 
   head.append(heading, counter);
   viewer.appendChild(head);
@@ -323,7 +323,7 @@ function renderAlbumSections(album, viewer) {
 
     const dayLabel = document.createElement("div");
     dayLabel.className = "trip-day-label";
-    dayLabel.textContent = section.day || "";
+    dayLabel.textContent = section.label || section.day || "";
 
     const titleBlock = document.createElement("div");
     const title = document.createElement("h3");
@@ -331,7 +331,7 @@ function renderAlbumSections(album, viewer) {
 
     const meta = document.createElement("p");
     meta.className = "album-meta";
-    meta.textContent = [formatDate(section.date), section.location || ""]
+    meta.textContent = [section.date ? formatDate(section.date) : "", section.location || ""]
       .filter(Boolean)
       .join(" · ");
 
@@ -380,7 +380,7 @@ function renderAlbumSections(album, viewer) {
     } else {
       const empty = document.createElement("p");
       empty.className = "day-photo-empty";
-      empty.textContent = "这一天还没放照片。";
+      empty.textContent = "这一组还没放照片。";
       article.appendChild(empty);
     }
 
