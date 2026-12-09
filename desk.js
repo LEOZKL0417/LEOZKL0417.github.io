@@ -36,8 +36,12 @@ const POPS = {
   },
   f1: {
     kicker: "Formula 1",
-    title: "Red Bull Racing",
-    body: "<p>Race weekends are booked.</p>",
+    title: "Red Bull Racing · Max Verstappen",
+    body:
+      '<p>Tu-tu-du-du, Max Verstappen.</p>' +
+      '<iframe class="apple" src="https://embed.music.apple.com/us/album/33-max-verstappen/1708404891?i=1708404894" ' +
+      'title="33 Max Verstappen by Carte Blanq & Maxx Power" allow="autoplay *; encrypted-media *;" ' +
+      'sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"></iframe>',
   },
   nba: {
     kicker: "NBA",
