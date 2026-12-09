@@ -13,15 +13,21 @@ const HOTSPOTS = [
   { id: "jerseys", box: [710, 50, 372, 228], label: "Warriors · Pistons", pop: "nba", below: true },
   { id: "lion", box: [1122, 82, 186, 192], label: "Columbia Lions", href: "#about", below: true },
   { id: "wolverine", box: [1330, 82, 188, 192], label: "Michigan Wolverines", href: "#about", below: true },
-  { id: "figures", box: [442, 328, 215, 124], label: "Windowsill crew", pop: "figures" },
+  { id: "gintoki", box: [442, 332, 64, 120], label: "LinkedIn", href: "https://www.linkedin.com/in/kunlong-leo-zhang", external: true },
+  { id: "tianan", box: [508, 326, 80, 124], label: "Email", href: "mailto:kunlongzhang070@gmail.com" },
+  { id: "doraemon", box: [588, 356, 66, 96], label: "GitHub", href: "https://github.com/LEOZKL0417", external: true },
   { id: "window", box: [105, 60, 545, 265], label: "New York", pop: "nyc", below: true },
 ];
 
 const POPS = {
   music: {
     kicker: "On repeat",
-    title: "Song coming soon",
-    body: "<p>The headphones will play whatever I'm listening to lately.</p>",
+    title: "瘦子 (Skinny Love)",
+    body:
+      '<p>丁世光 Dean Ting</p>' +
+      '<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/-20Oz1c5mf0?autoplay=1" title="瘦子 (Skinny Love) by Dean Ting" ' +
+      'allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>' +
+      '<a class="pop-link" href="https://www.youtube.com/watch?v=-20Oz1c5mf0" target="_blank" rel="noreferrer">Open on YouTube ↗</a>',
   },
   owl: {
     kicker: "日本語",
@@ -37,11 +43,6 @@ const POPS = {
     kicker: "NBA",
     title: "Warriors & Pistons",
     body: "<p>Steph Curry and Cade Cunningham fan.</p>",
-  },
-  figures: {
-    kicker: "On the windowsill",
-    title: "The crew",
-    body: "<p>A few characters from anime I grew up with.</p>",
   },
   nyc: {
     kicker: "Currently in",
@@ -60,6 +61,10 @@ for (const h of HOTSPOTS) {
   el.className = "hot" + (h.below ? " below" : "");
   if (h.href) el.href = h.href;
   else el.type = "button";
+  if (h.external) {
+    el.target = "_blank";
+    el.rel = "noreferrer";
+  }
   el.setAttribute("aria-label", h.label);
   const [x, y, w, hgt] = h.box;
   Object.assign(el.style, {
@@ -99,7 +104,10 @@ function openPop(key) {
     clockTimer = setInterval(tick, 10000);
   }
 }
-pop.addEventListener("close", () => clearInterval(clockTimer));
+pop.addEventListener("close", () => {
+  clearInterval(clockTimer);
+  document.getElementById("pop-body").innerHTML = ""; // stops the video
+});
 pop.querySelector(".pop-close").addEventListener("click", () => pop.close());
 pop.addEventListener("click", (e) => {
   if (e.target === pop) pop.close();
