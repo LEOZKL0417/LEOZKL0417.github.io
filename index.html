@@ -1,117 +1,190 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Leo | 个人主页</title>
+    <title>Leo Zhang</title>
     <meta
       name="description"
-      content="Leo 的个人主页，展示个人介绍、项目作品与联系方式。"
+      content="Kunlong (Leo) Zhang. Computer Engineering at Columbia, building with language models, taking photos on road trips."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="desk.css" />
   </head>
   <body>
-    <div class="bg-shape bg-shape-left" aria-hidden="true"></div>
-    <div class="bg-shape bg-shape-right" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <a class="brand" href="#top">LEO</a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="interesting.html">Interesting</a>
-        <a href="portfolio.html">作品集</a>
-        <a href="#about">关于我</a>
-        <a href="#projects">项目</a>
-        <a href="#contact">联系</a>
+    <header class="topbar">
+      <a class="brand" href="#top">Leo Zhang</a>
+      <nav class="topnav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="portfolio.html">Photos</a>
+        <a href="interesting.html">Notes</a>
+        <button class="theme-btn" type="button" aria-label="Toggle night mode" data-action="lamp">
+          <span class="sun">☀︎</span><span class="moon">☾</span>
+        </button>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero reveal">
-        <p class="kicker">GitHub Pages Personal Site</p>
-        <h1>Sup！我是 <span class="highlight">Leo</span></h1>
-        <p class="hero-text">
-          我在这里记录个人项目、学习路径和持续构建的作品。欢迎访问我的
-          GitHub，查看代码与更新。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#projects">查看项目</a>
-          <a class="btn btn-ghost" href="interesting.html">最近输入</a>
-          <a class="btn btn-ghost" href="portfolio.html">摄影作品集</a>
-          <a
-            class="btn btn-ghost"
-            href="https://github.com/LEOZKL0417"
-            target="_blank"
-            rel="noreferrer"
-            >GitHub</a
-          >
+      <!-- Desk scene: every object is a link or a button -->
+      <section class="stage" aria-label="My desk">
+        <div class="stage-fill" aria-hidden="true"></div>
+        <div class="scroller" id="scroller">
+          <div class="scene" id="scene">
+            <img class="scene-img" src="assets/desk/desk-day.jpg" alt="A wooden desk by a window overlooking New York at sunset" />
+            <img class="scene-img scene-night" src="assets/desk/desk-night.jpg" alt="" aria-hidden="true" />
+
+            <a class="screen" id="screen" href="#about" aria-label="About me">
+              <span class="screen-inner">
+                <span class="screen-prompt" id="typed" aria-hidden="true"></span>
+                <span class="screen-name">Kunlong (Leo) Zhang</span>
+                <span class="screen-sub">Columbia University · New York</span>
+                <span class="screen-cta">about me ↓</span>
+              </span>
+            </a>
+
+            <a class="pages" href="#projects" aria-label="Projects">
+              <span class="page page-left">
+                <span class="hand-title">Projects</span>
+                <span class="hand-sub">things I've built →</span>
+              </span>
+              <span class="page page-right"></span>
+            </a>
+
+            <!-- hotspots are injected by desk.js -->
+          </div>
+        </div>
+        <p class="drag-hint" aria-hidden="true">← drag to look around →</p>
+        <a class="scroll-cue" href="#about" aria-label="Scroll down">↓</a>
+      </section>
+
+      <section id="about" class="section about">
+        <div class="wrap">
+          <p class="eyebrow">About</p>
+          <h2>Hi, I'm Leo.</h2>
+          <div class="about-grid">
+            <div class="about-text">
+              <p>
+                My name is Kunlong Zhang, and most people call me Leo. I'm a master's student in Computer
+                Engineering at Columbia, living in New York. Before that I studied computer science at the
+                University of Michigan, after two years of math at UIUC.
+              </p>
+              <p>
+                I like building things with language models: agents that use tools, and the retrieval and
+                memory systems behind them. Last summer I did this at MachinePulse in Shanghai, a startup making
+                a chat app that recommends places to eat and things to do.
+              </p>
+              <p>
+                Away from the keyboard I take photos on road trips, follow F1 (Red Bull) and the NBA (Warriors
+                and Pistons), learn a little Japanese every day, and keep a few anime figures on the windowsill.
+              </p>
+            </div>
+            <ul class="facts">
+              <li><span>Now</span>M.S. Computer Engineering, Columbia</li>
+              <li><span>Before</span>B.S. Computer Science, Michigan</li>
+              <li><span>Into</span>LLM agents, retrieval, memory</li>
+              <li><span>Based in</span>New York</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section id="about" class="card reveal">
-        <h2>关于我</h2>
-        <p>
-          我是一名正在持续打磨工程能力的开发者，关注后端系统、智能应用和产品落地。
-          我喜欢把复杂问题拆开，做成可维护、可演进的代码。
-        </p>
-        <ul class="facts">
-          <li><span>领域</span> AI 应用</li>
-          <li><span>风格</span> 重视可读性、测试与工程质量</li>
-          <li><span>目标</span> 做有长期价值的软件</li>
-        </ul>
+      <section id="projects" class="section projects">
+        <div class="wrap">
+          <p class="eyebrow">Projects</p>
+          <h2>Things I've built</h2>
+          <div class="cards">
+            <article class="card">
+              <p class="card-meta">MachinePulse · 2026</p>
+              <h3>Long-term memory for AI agents</h3>
+              <p>
+                Extraction, hybrid retrieval, and consolidation for a Go reimplementation of Mem0. Search fuses
+                vector, BM25, and entity signals, with LLM reranking and a fallback for each signal.
+              </p>
+              <p class="tags">Go · pgvector · Temporal</p>
+            </article>
+            <article class="card">
+              <p class="card-meta">MachinePulse · 2026</p>
+              <h3>spaCy, in Go</h3>
+              <p>
+                Ported spaCy's English pipeline (tokenizer, tagger, parser, lemmatizer, NER) to Go on ONNX
+                Runtime, so the memory service needs no Python sidecar. Checked against 860+ cases from a pinned
+                spaCy oracle.
+              </p>
+              <p class="tags">Go · ONNX Runtime · NLP</p>
+            </article>
+            <article class="card">
+              <p class="card-meta">MachinePulse · 2026</p>
+              <h3>A data agent you can chat with</h3>
+              <p>
+                Colleagues ask metric questions in chat. The agent routes each one to a definition lookup, a
+                read-only SQL query, or definition-grounded SQL, and shows its work. Built and tested against a
+                500-question eval set.
+              </p>
+              <p class="tags">LLM agents · SQL · evals</p>
+            </article>
+            <article class="card">
+              <p class="card-meta">MachinePulse · 2026</p>
+              <h3>A browsing agent with a personality</h3>
+              <p>
+                A vision model that reads the screen and acts through macOS Accessibility APIs, with a persona
+                that learns new interests from what it engages with, to help discover local events and places.
+              </p>
+              <p class="tags">Vision models · macOS AX · agents</p>
+            </article>
+            <article class="card">
+              <p class="card-meta">With two friends · 2026</p>
+              <h3>MEMO, a GRE study app</h3>
+              <p>
+                SwiftUI + Supabase. I built the AI tutor, which grounds every explanation in the word or question
+                you're on and your own history, and the data pipeline behind a 3,300+ word vocabulary.
+              </p>
+              <p class="tags">RAG · Supabase · SwiftUI</p>
+            </article>
+            <article class="card">
+              <p class="card-meta">CUHK-Shenzhen · 2025</p>
+              <h3>Wind power forecasting</h3>
+              <p>
+                A graph neural network with physics in the loss, over real wind-farm data. It beat the best of
+                the LSTM, Transformer, and GRU baselines by about 10% RMSE.
+              </p>
+              <p class="tags">GNN · PINN · PyTorch</p>
+            </article>
+          </div>
+        </div>
       </section>
 
-      <section id="projects" class="reveal">
-        <div class="section-head">
-          <h2>项目展示</h2>
-          <p>你可以把下面内容替换成自己的真实项目。</p>
-        </div>
-        <div class="grid">
-          <article class="project-card">
-            <h3>Project A</h3>
-            <p>一个面向问答场景的应用，包含数据处理、检索与交互式前端页面。</p>
-            <a href="https://github.com/LEOZKL0417" target="_blank" rel="noreferrer"
-              >查看仓库</a
-            >
-          </article>
-          <article class="project-card">
-            <h3>Project B</h3>
-            <p>一个聚焦自动化流程的工具项目，用于提升日常开发与数据整理效率。</p>
-            <a href="https://github.com/LEOZKL0417" target="_blank" rel="noreferrer"
-              >查看仓库</a
-            >
-          </article>
-          <article class="project-card">
-            <h3>Project C</h3>
-            <p>一个持续迭代中的个人实验项目，探索 AI 与产品设计的结合方式。</p>
-            <a href="https://github.com/LEOZKL0417" target="_blank" rel="noreferrer"
-              >查看仓库</a
-            >
-          </article>
-        </div>
-      </section>
-
-      <section id="contact" class="contact reveal">
-        <h2>联系我</h2>
-        <p>如果你想合作交流，可以通过以下方式找到我。</p>
-        <div class="contact-links">
-          <a href="mailto:kunlongzhang070@gmail.com">kunlongzhang070@gmail.com</a>
-          <a href="https://github.com/LEOZKL0417" target="_blank" rel="noreferrer"
-            >github.com/LEOZKL0417</a
-          >
+      <section id="contact" class="section contact">
+        <div class="wrap">
+          <p class="eyebrow">Say hi</p>
+          <h2>Find me here</h2>
+          <div class="links">
+            <a href="mailto:kunlongzhang070@gmail.com">Email</a>
+            <a href="https://github.com/LEOZKL0417" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/in/kunlong-leo-zhang" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="portfolio.html">Photos</a>
+            <a href="interesting.html">Notes</a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>© <span id="year"></span> Leo. Built on GitHub Pages.</p>
+    <footer class="footer">
+      <p>© <span id="year"></span> Leo Zhang · click the lamp for night mode</p>
     </footer>
 
-    <script src="script.js"></script>
+    <dialog class="pop" id="pop">
+      <button class="pop-close" type="button" aria-label="Close">×</button>
+      <p class="pop-kicker" id="pop-kicker"></p>
+      <h3 id="pop-title"></h3>
+      <div id="pop-body"></div>
+    </dialog>
+
+    <script src="desk.js"></script>
   </body>
 </html>
