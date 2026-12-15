@@ -89,7 +89,7 @@ function showDish(dish) {
     source.rel = "noreferrer";
     right.append(source);
   }
-  if (dish.notes) right.append(el("h2", "notes-title", "下次记得"), el("p", "notes", dish.notes));
+  if (dish.notes) right.append(el("h2", "notes-title", "独门"), el("p", "notes", dish.notes));
   book.replaceChildren(left, right);
 }
 
