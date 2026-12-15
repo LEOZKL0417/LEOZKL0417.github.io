@@ -6,6 +6,7 @@ const IMG_H = 941;
 const HOTSPOTS = [
   { id: "camera", box: [1222, 458, 208, 134], label: "Photos", href: "portfolio.html" },
   { id: "books", box: [110, 445, 295, 165], label: "Notes & reading", href: "interesting.html" },
+  { id: "mug", box: [486, 470, 144, 132], label: "Recipes", href: "recipes.html" },
   { id: "lamp", box: [1418, 302, 200, 252], label: "Lamp", action: "lamp" },
   { id: "headphones", box: [1098, 615, 156, 182], label: "On repeat", pop: "music" },
   { id: "owl", box: [1298, 618, 204, 190], label: "日本語", pop: "owl" },

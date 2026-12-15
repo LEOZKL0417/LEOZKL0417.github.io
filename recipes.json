@@ -1,0 +1,30 @@
+[
+  {
+    "id": "french-chicken",
+    "name": "法式炖鸡",
+    "link": "https://www.xiaohongshu.com/",
+    "photo": "assets/recipes/french-chicken.jpg",
+    "notes": "鸡皮先煎到金黄\n多炖二十分钟"
+  },
+  {
+    "id": "beef-bourguignon",
+    "name": "红酒炖牛肉",
+    "link": "https://www.xiaohongshu.com/",
+    "photo": "assets/recipes/beef-bourguignon.jpg",
+    "notes": ""
+  },
+  {
+    "id": "paella",
+    "name": "西班牙海鲜饭",
+    "link": "https://www.xiaohongshu.com/",
+    "photo": "assets/recipes/paella.jpg",
+    "notes": ""
+  },
+  {
+    "id": "beef-wellington",
+    "name": "惠灵顿牛排",
+    "link": "https://www.xiaohongshu.com/",
+    "photo": "assets/recipes/beef-wellington.jpg",
+    "notes": ""
+  }
+]

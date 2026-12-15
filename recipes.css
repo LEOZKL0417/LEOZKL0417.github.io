@@ -1,0 +1,113 @@
+/* Recipe journal. On wide screens everything is placed on the journal picture
+   (1664 x 936), sized in cqw so it scales with the picture. */
+:root {
+  --ink: #3a1a10;
+  --red: #a8261c;
+  --rule: rgba(90, 55, 30, 0.32);
+  --hand: "Ma Shan Zheng", "Kaiti SC", STKaiti, KaiTi, cursive;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100svh; display: grid; place-items: center; overflow-x: hidden;
+  color: var(--ink); font-family: var(--hand); background: #3d1c0d;
+}
+/* blurred copy of the picture fills whatever the book does not cover */
+body::before {
+  content: ""; position: fixed; inset: -60px; z-index: -1;
+  background: url("assets/recipes/journal.jpg") center / cover; filter: blur(30px) brightness(0.5);
+}
+a { color: inherit; text-decoration: none; }
+h1, h2, p { margin: 0; font-weight: 400; }
+a:focus-visible { outline: 2px dashed var(--red); outline-offset: 4px; }
+
+.book {
+  position: relative; aspect-ratio: 1664 / 936; width: min(100vw, 100svh * 1664 / 936);
+  container-type: inline-size;
+  background: url("assets/recipes/journal.jpg") center / 100% 100%;
+}
+.page { position: absolute; top: 5.5%; bottom: 7.5%; }
+.page.left { left: 7%; right: 52.6%; }
+.page.right { left: 53.6%; right: 7.4%; }
+.back { position: absolute; top: 0; left: 0; font-size: 2.1cqw; line-height: 1.4; z-index: 2; }
+.back:hover, .turn:hover { color: var(--red); }
+
+/* contents */
+.title {
+  position: absolute; left: 4cqw; top: 2.6cqw; color: #54200f;
+  font: 400 6.4cqw/1.25 "Kaushan Script", cursive; transform: rotate(-4deg);
+}
+.title svg { position: absolute; left: 34%; bottom: -0.4cqw; width: 80%; height: 1.6cqw; overflow: visible; }
+.dish {
+  position: absolute; left: 0; right: 0; height: 15.2cqw;
+  display: grid; grid-template-columns: 1fr 20.6cqw; align-items: center; gap: 1cqw;
+}
+.dish.first { top: 13.6cqw; }
+.dish.second { top: 31.4cqw; }
+.dish-name { font-size: clamp(2.6cqw, 16.4cqw / var(--chars), 4.1cqw); line-height: 1.15; }
+.dish.plain .dish-name { font-size: 4.1cqw; }
+.dish.plain { grid-template-columns: 1fr; }
+.dish:hover .dish-name, .dish:focus-visible .dish-name { color: var(--red); }
+.dish .photo { transition: transform 0.25s ease; }
+.dish:hover .photo { transform: rotate(0deg) translateY(-0.3cqw); }
+.turn { position: absolute; right: 0; bottom: 0; font-size: 2.1cqw; }
+.turn.prev { right: auto; left: 0; }
+
+/* taped photo */
+.photo {
+  position: relative; display: block; background: #fffaf0; padding: 0.45cqw;
+  box-shadow: 0 0.25cqw 0.7cqw rgba(70, 35, 10, 0.35); transform: rotate(0.5deg);
+}
+.photo img { display: block; width: 100%; aspect-ratio: 1.43; object-fit: cover; }
+.photo::after {
+  content: ""; position: absolute; left: 36%; top: -1.1cqw; width: 30%; height: 1.9cqw;
+  background: rgba(226, 204, 158, 0.88); box-shadow: 0 1px 2px rgba(70, 35, 10, 0.2); transform: rotate(-2deg);
+}
+
+/* one dish */
+.big .photo { position: absolute; left: -0.6cqw; right: 0; top: 10cqw; transform: rotate(-1.6deg); }
+.name { font-size: 7.4cqw; line-height: 1.15; margin-top: 3.6cqw; }
+.name.long { font-size: 5.4cqw; }
+.source {
+  display: inline-block; margin-top: 0.8cqw; font-size: 2.9cqw; line-height: 1.35; color: #86301a;
+  border-bottom: 0.14cqw solid currentColor;
+}
+.source:hover { color: var(--red); }
+.notes-title { font-size: 3.5cqw; line-height: 1.3; margin-top: 2.8cqw; }
+.notes {
+  display: block; width: 100%; min-height: 15.6cqw; margin-top: 0.4cqw;
+  font: 400 2.7cqw/3.9cqw var(--hand); color: var(--red); white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: repeating-linear-gradient(transparent 0 calc(3.9cqw - 1px), var(--rule) calc(3.9cqw - 1px) 3.9cqw);
+}
+.message { position: absolute; inset: 40% 0 auto; text-align: center; font-size: 2.6cqw; }
+
+/* phones: one tall page that scrolls */
+@media (max-aspect-ratio: 1/1) {
+  body { display: block; background: #f6e2bf; }
+  body::before { display: none; }
+  .book {
+    width: 100%; aspect-ratio: auto; min-height: 100svh; padding: 20px 22px 48px;
+    background: url("assets/recipes/paper.jpg") center / cover; border-left: 9px solid #6d1f24;
+  }
+  .page.left, .page.right, .back, .title, .dish.first, .dish.second, .big .photo { position: relative; inset: auto; }
+  .back { display: block; width: fit-content; font-size: 22px; padding: 6px 0; }
+  .title { width: fit-content; font-size: 58px; margin: 4px 0 26px 6px; }
+  .title svg { height: 14px; bottom: -4px; }
+  .dish { height: auto; min-height: 96px; grid-template-columns: 1fr 46%; gap: 14px; margin-bottom: 34px; }
+  .dish-name { font-size: clamp(22px, 42cqw / var(--chars), 34px); }
+  .dish.plain .dish-name { font-size: 34px; }
+  .photo { padding: 5px; box-shadow: 0 3px 8px rgba(70, 35, 10, 0.3); }
+  .photo::after { top: -10px; height: 18px; }
+  .big .photo { margin: 22px 2px 0; }
+  .name, .name.long { font-size: 46px; margin-top: 26px; }
+  .source { font-size: 25px; margin-top: 8px; border-bottom-width: 1px; padding: 4px 0; }
+  .notes-title { font-size: 30px; margin-top: 24px; }
+  .notes {
+    font-size: 24px; line-height: 38px; min-height: 152px;
+    background-image: repeating-linear-gradient(transparent 0 37px, var(--rule) 37px 38px);
+  }
+  .turn, .turn.prev { position: static; font-size: 22px; padding: 8px 0; }
+  .turn.prev { margin-right: 24px; }
+  .message { position: static; font-size: 22px; padding: 60px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
